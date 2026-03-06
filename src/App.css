@@ -1,0 +1,792 @@
+/* Character select */
+.character-select {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.character-select-title {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+
+.character-select-subtitle {
+  color: #8892b0;
+  margin: 0 0 1.5rem;
+  text-align: center;
+  max-width: 520px;
+}
+
+.character-select-split {
+  display: flex;
+  gap: 10rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.character-select-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 200px;
+}
+
+.character-select-column-opponent {
+  transform: scaleX(-1);
+}
+
+.character-select-column-opponent .character-select-column-title {
+  transform: scaleX(-1);
+}
+
+.character-select-column-opponent .character-card-name,
+.character-select-column-opponent .character-card-weapon {
+  transform: scaleX(-1);
+}
+
+.character-select-column-opponent .character-card-icon {
+  transform: scaleX(-1);
+}
+
+.character-select-opponent-status-area {
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.character-select-column-title {
+  font-size: 1rem;
+  color: #a0aec0;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.character-select-opponent-status {
+  font-size: 0.9rem;
+  color: #64ffda;
+  opacity: 0.9;
+}
+
+.character-select-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  justify-items: center;
+}
+
+.character-select-grid-opponent {
+  pointer-events: none;
+}
+
+.character-card {
+  width: 110px;
+  padding: 0.9rem;
+  border-radius: 12px;
+  border: 2px solid #4a5568;
+  background: #0f0f1a;
+  color: #e2e8f0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+  --card-color: #64748b;
+}
+
+.character-card:hover:not(.disabled) {
+  border-color: color-mix(in srgb, var(--card-color) 80%, #fff);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--card-color) 40%, transparent);
+}
+
+.character-card.selected {
+  border-color: var(--card-color);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--card-color) 50%, transparent);
+}
+
+.character-card-opponent.disabled {
+  opacity: 0.35;
+}
+
+.character-card-opponent.highlight {
+  border-color: color-mix(in srgb, var(--card-color) 70%, #fff);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--card-color) 45%, transparent);
+  animation: opponent-pulse 0.12s ease-out;
+}
+
+.character-card-opponent.chosen {
+  border-color: var(--card-color);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--card-color) 55%, transparent);
+  opacity: 1;
+}
+
+@keyframes opponent-pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.character-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.character-card-icon .weapon-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.character-card-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.character-card-weapon {
+  font-size: 0.75rem;
+  color: #8892b0;
+}
+
+.character-select-actions {
+  margin-top: 0.5rem;
+}
+
+.character-select-fight-btn {
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 2px solid #64ffda;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #64ffda;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.character-select-fight-btn:hover {
+  background: #64ffda;
+  color: #0f0f1a;
+  transform: scale(1.05);
+}
+
+/* Fighting arena */
+.fighting-arena {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #0f0f1a;
+}
+
+.arena-stage {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 3px solid #2d3748;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.4);
+}
+
+/* 8-bit scenery: sunset sky, mountains, trees */
+.arena-scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.arena-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #1a0a2e 0%,
+    #2d1b4e 25%,
+    #4a2c6a 45%,
+    #e07c4a 70%,
+    #f4a261 85%,
+    #ffc857 100%
+  );
+  image-rendering: pixelated;
+}
+
+.arena-sun {
+  position: absolute;
+  bottom: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 80px;
+  background: #ffd93d;
+  border-radius: 50%;
+  box-shadow:
+    0 0 60px #ff9f43,
+    0 0 100px rgba(255, 159, 67, 0.5),
+    inset -8px -8px 0 #f4a261;
+}
+
+.arena-mountains {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  height: 55%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #1e3a5f 30%,
+    #0d2137 100%
+  );
+  clip-path: polygon(
+    0% 100%,
+    0% 70%,
+    8% 75%,
+    16% 65%,
+    24% 72%,
+    32% 58%,
+    40% 68%,
+    48% 52%,
+    56% 62%,
+    64% 55%,
+    72% 65%,
+    80% 48%,
+    88% 58%,
+    96% 52%,
+    100% 55%,
+    100% 100%
+  );
+}
+
+.arena-mountains-back {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  height: 45%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #2d4a6e 40%,
+    #1a2d45 100%
+  );
+  clip-path: polygon(
+    0% 100%,
+    0% 82%,
+    15% 78%,
+    30% 85%,
+    50% 72%,
+    70% 80%,
+    85% 74%,
+    100% 82%,
+    100% 100%
+  );
+  opacity: 0.9;
+}
+
+.arena-trees {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0 30px;
+  gap: 20px;
+}
+
+.arena-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arena-tree-foliage {
+  width: 24px;
+  height: 32px;
+  background: #1b4332;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  margin-bottom: 2px;
+}
+
+.arena-tree-trunk {
+  width: 10px;
+  height: 18px;
+  background: #3d2314;
+}
+
+.arena-tree:nth-child(1) {
+  transform: scale(0.9);
+}
+.arena-tree:nth-child(2) {
+  transform: scale(1.15);
+}
+.arena-tree:nth-child(3) {
+  transform: scale(0.8);
+}
+.arena-tree:nth-child(4) {
+  transform: scale(1.05);
+}
+.arena-tree:nth-child(5) {
+  transform: scale(0.95);
+}
+.arena-tree:nth-child(6) {
+  transform: scale(1.1);
+}
+
+/* Between rounds overlay */
+.arena-between-rounds-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  border-radius: 8px;
+}
+
+.arena-between-rounds-card {
+  background: rgba(15, 15, 26, 0.92);
+  border: 3px solid #4a5568;
+  border-radius: 16px;
+  padding: 2rem 3rem;
+  text-align: center;
+}
+
+.arena-round-msg {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.arena-round-msg.win {
+  color: #48bb78;
+  text-shadow: 0 0 20px rgba(72, 187, 120, 0.6);
+}
+
+.arena-round-msg.lose {
+  color: #fc8181;
+  text-shadow: 0 0 20px rgba(252, 129, 129, 0.6);
+}
+
+.arena-round-msg.ready {
+  color: #f6e05e;
+  animation: pulse-ready 0.6s ease-in-out infinite alternate;
+}
+
+.arena-round-msg.fight {
+  color: #64ffda;
+  animation: pulse-fight 0.3s ease-out;
+}
+
+@keyframes pulse-ready {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse-fight {
+  from {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.arena-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  background: #1a1a2e;
+  border-top: 4px solid #4a5568;
+}
+
+.arena-hud {
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.arena-round {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.arena-health-bars {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.arena-health-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.arena-health-label {
+  font-size: 0.85rem;
+  color: #a0aec0;
+}
+
+.arena-health-track {
+  height: 20px;
+  background: #2d3748;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.arena-health-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.15s ease;
+}
+
+.arena-health-fill.player {
+  background: linear-gradient(90deg, #48bb78, #38a169);
+}
+
+.arena-health-fill.opponent {
+  background: linear-gradient(90deg, #fc8181, #e53e3e);
+}
+
+.arena-controls-hint {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Stick man - uses --stick-color for character color */
+.stick-man {
+  position: absolute;
+  width: 52px;
+  height: 104px;
+  left: 0;
+  bottom: 28px;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  --stick-color: #94a3b8;
+}
+
+.stick-man-head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--stick-color) 35%, #fff) 0%,
+    var(--stick-color) 100%
+  );
+  border: 2px solid color-mix(in srgb, var(--stick-color) 70%, #000);
+  box-shadow:
+    inset 2px 2px 4px rgba(255, 255, 255, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.stick-man-body {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 36px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--stick-color) 85%, #fff) 0%,
+    var(--stick-color) 100%
+  );
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.stick-man-legs {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.stick-man-leg {
+  width: 5px;
+  height: 32px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--stick-color) 80%, #fff) 0%,
+    var(--stick-color) 100%
+  );
+  border-radius: 2px;
+  transform-origin: top center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s ease-out;
+}
+
+.stick-man-leg-left {
+  transform: rotate(-12deg);
+}
+
+.stick-man-leg-right {
+  transform: rotate(12deg);
+}
+
+.stick-man-legs.moving .stick-man-leg-left {
+  animation: leg-walk-left 0.25s ease-in-out infinite alternate;
+}
+
+.stick-man-legs.moving .stick-man-leg-right {
+  animation: leg-walk-right 0.25s ease-in-out infinite alternate;
+}
+
+@keyframes leg-walk-left {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes leg-walk-right {
+  from {
+    transform: rotate(12deg);
+  }
+  to {
+    transform: rotate(-8deg);
+  }
+}
+
+.stick-man-arms {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.stick-man-arm {
+  width: 5px;
+  height: 24px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--stick-color) 80%, #fff) 0%,
+    var(--stick-color) 100%
+  );
+  border-radius: 2px;
+  transform-origin: center top;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: transform 0.08s ease-out;
+}
+
+.stick-man-arm-left {
+  transform: rotate(12deg);
+}
+
+.stick-man-arm-right {
+  position: relative;
+  transform: rotate(-12deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.stick-man-arm-right.attacking {
+  animation: stick-man-attack 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes stick-man-attack {
+  0% {
+    transform: rotate(-12deg);
+  }
+  25% {
+    transform: rotate(-45deg) translateY(-2px);
+  }
+  60% {
+    transform: rotate(-82deg) translateY(-4px) translateX(3px);
+  }
+  100% {
+    transform: rotate(-12deg);
+  }
+}
+
+/* Weapon wrap: anchor at arm bottom-center (hand). Wrap left edge at arm center (2.5px) so icon grip at 2.5. */
+.stick-man-weapon-wrap {
+  position: absolute;
+  left: 2.5px;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 10px rgba(255, 220, 120, 0.12));
+}
+
+/* Grip = 50% 100% (bottom-center). Shift icon left by 22px so icon center (grip) is at wrap left = 2.5 = hand. */
+.stick-man-weapon-wrap .weapon-icon {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  left: -22px;
+  transform-origin: 50% 100%;
+  transform: rotate(-90deg);
+  transition: transform 0.12s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Nunchucks: grip at bottom of left stick (0% 100%) so it sits in hand. Icon left edge at wrap left. */
+.stick-man-weapon-wrap .weapon-icon.weapon-nunchucks {
+  transform: rotate(0deg);
+  transform-origin: 0% 100%;
+  left: 0;
+}
+
+.stick-man-arm-right.attacking
+  .stick-man-weapon-wrap
+  .weapon-icon:not(.weapon-nunchucks) {
+  animation: weapon-strike-spin 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.stick-man-arm-right.attacking
+  .stick-man-weapon-wrap
+  .weapon-icon.weapon-nunchucks {
+  animation: weapon-nunchucks-spin 0.35s cubic-bezier(0.22, 0.61, 0.36, 1)
+    forwards;
+}
+
+@keyframes weapon-strike-spin {
+  0% {
+    transform: rotate(-90deg) scale(1);
+  }
+  40% {
+    transform: rotate(-180deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(270deg) scale(1);
+  }
+}
+
+@keyframes weapon-nunchucks-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* Game over overlay */
+.game-over-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.game-over-card {
+  background: #1a1a2e;
+  border: 3px solid #4a5568;
+  border-radius: 16px;
+  padding: 2rem 3rem;
+  text-align: center;
+  max-width: 360px;
+}
+
+.game-over-title {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+
+.game-over-title.win {
+  color: #48bb78;
+}
+
+.game-over-title.lose {
+  color: #fc8181;
+}
+
+.game-over-score {
+  color: #a0aec0;
+  margin: 0 0 1.5rem;
+}
+
+.game-over-back {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 2px solid #64ffda;
+  background: transparent;
+  color: #64ffda;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.game-over-back:hover {
+  background: #64ffda;
+  color: #0f0f1a;
+}
